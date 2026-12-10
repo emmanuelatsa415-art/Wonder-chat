@@ -1,7 +1,8 @@
 const {WebSocketServer}=require('ws'),http=require('http'),fs=require('fs');
 const F='queue.json';let Q={};try{Q=JSON.parse(fs.readFileSync(F))}catch{}
 Q['#k']=Q['#k']||{};const save=()=>fs.writeFile(F,JSON.stringify(Q),()=>{});
-const srv=http.createServer((q,r)=>{if(q.url=='/ping')return r.end('ok');r.setHeader('content-type','text/html;charset=utf-8');r.end(fs.readFileSync('index.html'))});
+const T={'/':['index.html','text/html;charset=utf-8'],'/index.html':['index.html','text/html;charset=utf-8'],'/manifest.json':['manifest.json','application/manifest+json'],'/sw.js':['sw.js','text/javascript'],'/icon-192.png':['icon-192.png','image/png'],'/icon-512.png':['icon-512.png','image/png']};
+const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0];if(p=='/ping')return r.end('ok');const t=T[p];if(!t){r.statusCode=404;return r.end('404')}r.setHeader('content-type',t[1]);r.end(fs.readFileSync(t[0]))});
 const wss=new WebSocketServer({server:srv}),on=new Map();
 const send=(w,o)=>w.readyState==1&&w.send(JSON.stringify(o));
 wss.on('connection',w=>{let me;w.isAlive=true;w.on('pong',()=>w.isAlive=true);

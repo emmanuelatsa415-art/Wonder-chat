@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wonder Chat</title>
+<title>Wonder Chat</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#16734f"><link rel="icon" href="/icon-192.png">
 <style>
 :root{--ink:#10231f;--g:#1f9d6b;--gd:#16734f;--y:#f2c230;--bg:#f6f5f0;--card:#fff;--mut:#6b7a76;--ln:#e3e6e1;--out:#d8f3e3}
 @media(prefers-color-scheme:dark){:root{--ink:#e8f0ed;--bg:#0f1816;--card:#16231f;--mut:#8fa39d;--ln:#243630;--out:#1b4a37}}
@@ -148,5 +148,6 @@ async function rec(){const b=$('#mic');if(mr&&mr.state=='recording'){mr.stop();r
 try{const s=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(s);ch=[];mr.ondataavailable=e=>ch.push(e.data);
 mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());b.classList.remove('rec');b.textContent='🎤';const f=new FileReader();f.onload=()=>push({me:1,aud:f.result,ts:Date.now(),st:0});f.readAsDataURL(new Blob(ch,{type:mr.mimeType}))};
 mr.start();b.classList.add('rec');b.textContent='■'}catch(e){alert('Micro non autorisé. Active-le dans les réglages du navigateur.')}}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
 nav();render();conn();
 </script></body></html>
